@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universities - All Nigeria University Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a4d8c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d3a6e);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        nav a.active {
+            color: #ffd166;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #ffd166;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(26, 77, 140, 0.85), rgba(26, 77, 140, 0.9)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #ffd166;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: '/';
+            margin-left: 0.5rem;
+            color: #adb5bd;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+
+        .search-filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 77, 140, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* University Categories */
+        .university-categories {
+            margin-bottom: 3rem;
+        }
+
+        .categories-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            background-color: white;
+            border: 2px solid #e9ecef;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .category-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .category-tab.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* University List */
+        .university-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .university-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .university-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .university-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .university-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .university-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .university-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+        }
+
+        .university-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .university-details {
+            margin-top: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .detail-value {
+            color: var(--gray);
+        }
+
+        .cut-off {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: var(--gray);
+        }
+
+        /* University Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1.5rem;
+        }
+
+        .modal-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .modal-info h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-info p {
+            color: var(--gray);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .modal-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #ffd166;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #adb5bd;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .search-filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-tab {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .university-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        .info-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 15px rgba(9, 132, 227, 0.3);
+  z-index: 1000;
+  animation: slideDown 0.4s ease-out;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.info-icon {
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.info-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.info-text strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.info-subtext {
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+.close-banner {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 15px;
+  flex-shrink: 0;
+}
+
+.close-banner:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+.close-banner:active {
+  transform: scale(0.9) rotate(90deg);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.info-banner.closing {
+  animation: slideUp 0.3s ease-in forwards;
+}
+
+/* Adjust body content to not hide behind banner */
+body {
+  margin-top: 0;
+  transition: margin-top 0.3s ease;
+}
+
+body.banner-visible {
+  margin-top: 70px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .info-banner {
+    padding: 12px 15px;
+  }
+  
+  .info-content {
+    gap: 12px;
+  }
+  
+  .info-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .info-text strong,
+  .info-subtext {
+    font-size: 13px;
+  }
+  
+  .info-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-banner {
+    padding: 10px 12px;
+  }
+  
+  .info-content {
+    gap: 10px;
+  }
+  
+  .info-text {
+    font-size: 12px;
+  }
+  
+  .close-banner {
+    width: 26px;
+    height: 26px;
+    margin-left: 10px;
+  }
+  
+  body.banner-visible {
+    margin-top: 60px;
+  }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <h1>All Nigeria University Guide</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="universities.html" class="active">Universities</a></li>
+                        <li><a href="calculator.html">Aggregate Calculator</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h2>Nigerian Universities Database</h2>
+            <button style="background-color:white; border: none; padding:10px; border-radius: 3px; "><a href="ANUG.pdf" style="color:black; font-size: 15px; text-decoration: none;" download>
+  Download List Of All University
+</a></button>
+        </div>
+    </section>
+<!-- Info Banner -->
+<div class="info-banner">
+  <div class="info-content">
+    <span class="info-icon">ℹ</span>
+    <div class="info-text">
+      <strong>Note - We're still updating this page</strong>
+      <span class="info-subtext">Click on each university to check the details. </span>
+    </div>
+  </div>
+  <button class="close-banner" aria-label="Close info banner">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+      <path d="M14 1.41L12.59 0L7 5.59L1.41 0L0 1.41L5.59 7L0 12.59L1.41 14L7 8.41L12.59 14L14 12.59L8.41 7L14 1.41Z"/>
+    </svg>
+  </button>
+</div>
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Search and Filter -->
+        <section class="search-filter">
+            <div class="search-filter-grid">
+                <div class="form-group">
+                    <label for="search-university">Search Universities</label>
+                    <input type="text" id="search-university" placeholder="Enter university name or location...">
+                </div>
+                <div class="form-group">
+                    <label for="filter-state">Filter by State</label>
+                    <select id="filter-state">
+                        <option value="all">All States</option>
+                        <!-- States will be populated by JavaScript -->
+                    </select>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="total-universities">190</div>
+                    <div class="stat-label">Total Universities</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="federal-count">43</div>
+                    <div class="stat-label">Federal</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="state-count">48</div>
+                    <div class="stat-label">State</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="private-count">99</div>
+                    <div class="stat-label">Private</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- University Categories -->
+        <section class="university-categories">
+            <div class="categories-tabs">
+                <div class="category-tab active" data-category="all">All Universities</div>
+                <div class="category-tab" data-category="federal">Federal Universities</div>
+                <div class="category-tab" data-category="state">State Universities</div>
+                <div class="category-tab" data-category="private">Private Universities</div>
+            </div>
+
+            <div id="universities-container" class="university-list">
+                <!-- Universities will be populated by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- University Details Modal -->
+    <div id="university-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <div class="modal-logo" id="modal-logo">UL</div>
+                <div class="modal-info">
+                    <h2 id="modal-name">University Name</h2>
+                    <p id="modal-location">Location, State</p>
+                    <p id="modal-type">Federal University</p>
+                </div>
+            </div>
+            
+            <div class="modal-grid">
+                <div class="modal-card">
+                    <h3>Admission Requirements</h3>
+                    <p id="modal-requirements">5 O'Level credits including English and Mathematics, JAMB score, Post-UTME screening</p>
+                </div>
+                <div class="modal-card">
+                    <h3>Cut-off Marks</h3>
+                    <p id="modal-cutoff">180-250 (varies by course)</p>
+                </div>
+                <div class="modal-card">
+                    <h3>Post-UTME</h3>
+                    <p id="modal-postutme">Yes, this university conducts Post-UTME screening</p>
+                </div>
+                <div class="modal-card">
+                    <h3>Contact Information</h3>
+                    <p id="modal-website">www.university.edu.ng</p>
+                </div>
+            </div>
+            
+            <div class="modal-card">
+                <h3>About the University</h3>
+                <p id="modal-description">This is a description of the university. It provides information about the institution's history, academic programs, and campus facilities.</p>
+            </div>
+            
+            <div class="modal-card">
+                <h3>Popular Courses</h3>
+                <p id="modal-courses">Medicine, Law, Engineering, Computer Science, Business Administration</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>All Nigeria University Guide is a comprehensive platform providing accurate information about Nigerian universities to help students make informed decisions.</p>
+                  
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="universities.html">Universities</a>
+                    <a href="calculator.html">Aggregate Calculator</a>
+                    <a href="about.html">About</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> kingvirtuous08@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +234 913 780 7315</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Akure, Ondo State Nigeria</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 All Nigeria University Guide. All rights reserved. | Created by <a href="https://kvirtuous.netlify.app" style="color: #ffd166;">King Virtuous</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // University data from the PDF with website addresses
+        const universities = {
+            // Federal Universities (43)
+            federal: [
+                { name: "Abubakar Tafawa Balewa University", location: "Bauchi", state: "Bauchi", website: "https://www.atbu.edu.ng" },
+                { name: "Ahmadu Bello University", location: "Zaria", state: "Kaduna", website: "https://www.abu.edu.ng" },
+                { name: "Bayero University", location: "Kano", state: "Kano", website: "https://www.buk.edu.ng" },
+                { name: "Federal University Gashua", location: "Gashua", state: "Yobe", website: "https://www.fugashua.edu.ng" },
+                { name: "Federal University of Agriculture, Abeokuta", location: "Abeokuta", state: "Ogun", website: "https://funaab.edu.ng" },
+                { name: "Federal University of Petroleum Resources, Effurun", location: "Effurun", state: "Delta", website: "https://www.fupre.edu.ng" },
+                { name: "Federal University of Technology, Akure", location: "Akure", state: "Ondo", website: "https://www.futa.edu.ng" },
+                { name: "Federal University of Technology, Minna", location: "Minna", state: "Niger", website: "https://www.futminna.edu.ng" },
+                { name: "Federal University of Technology, Owerri", location: "Owerri", state: "Imo", website: "https://www.futo.edu.ng" },
+                { name: "Federal University, Dutse", location: "Dutse", state: "Jigawa", website: "https://www.fud.edu.ng/" },
+                { name: "Federal University, Dutsin-Ma", location: "Dutsin-Ma", state: "Katsina", website: "https://www.fudutsinma.edu.ng" },
+                { name: "Federal University, Gusau", location: "Gusau", state: "Zamfara", website: "https://fugusau.edu.ng" },
+                { name: "Federal University, Lafia", location: "Lafia", state: "Nasarawa", website: "https://www.fulafia.edu.ng" },
+                { name: "Federal University, Lokoja", location: "Lokoja", state: "Kogi", website: "https://www.fulokoja.edu.ng" },
+                { name: "Alex Ekwueme University, Ndufu-Alike (FUNAI)", location: "Ndufu-Alike", state: "Ebonyi", website: "https://www.funal.edu.ng" },
+                { name: "Federal University, Ottuoke", location: "Ottuoke", state: "Bayelsa", website: "https://www.fuottoke.edu.ng" },
+                { name: "Federal University, Oye-Ekiti", location: "Oye-Ekiti", state: "Ekiti", website: "https://www.fuoye.edu.ng" },
+                { name: "Federal University, Wukari", location: "Wukari", state: "Taraba", website: "https://www.fuwukari.edu.ng" },
+                { name: "Federal University, Birnin Kebbi", location: "Birnin Kebbi", state: "Kebbi", website: "https://www.fubk.edu.ng" },
+                { name: "Federal University, Kashere", location: "Kashere", state: "Gombe", website: "https://www.fukashere.edu.ng" },
+                { name: "National Open University of Nigeria (NOUN)", location: "Nationwide", state: "Federal", website: "https://www.nou.edu.ng" },
+                { name: "Nigerian Maritime University, Okerenkoko", location: "Okerenkoko", state: "Delta", website: "https://nmu.edu.ng" },
+                { name: "Nigeria Police Academy, Wudil", location: "Wudil", state: "Kano", website: "https://www.polac.edu.ng" },
+                { name: "Nigerian Army University, Biu", location: "Biu", state: "Borno", website: "https://naub.edu.ng" },
+                { name: "Air Force Institute of Technology, Kaduna", location: "Kaduna", state: "Kaduna", website: "https://afit.edu.ng" },
+                { name: "Nigerian Defence Academy, Kaduna", location: "Kaduna", state: "Kaduna", website: "https://www.nda.edu.ng" },
+                { name: "University of Abuja", location: "Abuja", state: "FCT", website: "https://www.uniabuja.edu.ng" },
+                { name: "University of Benin", location: "Benin", state: "Edo", website: "https://www.uniben.edu.ng" },
+                { name: "University of Calabar", location: "Calabar", state: "Cross River", website: "https://www.unical.edu.ng" },
+                { name: "University of Ibadan", location: "Ibadan", state: "Oyo", website: "https://www.ui.edu.ng" },
+                { name: "University of Ilorin", location: "Ilorin", state: "Kwara", website: "https://www.unilorin.edu.ng" },
+                { name: "University of Jos", location: "Jos", state: "Plateau", website: "https://www.unijos.edu.ng" },
+                { name: "University of Lagos", location: "Lagos", state: "Lagos", website: "https://www.unilag.edu.ng" },
+                { name: "University of Maiduguri", location: "Maiduguri", state: "Borno", website: "https://www.unimaid.edu.ng" },
+                { name: "University of Nigeria, Nsukka", location: "Nsukka", state: "Enugu", website: "https://www.unn.edu.ng" },
+                { name: "University of Port Harcourt", location: "Port Harcourt", state: "Rivers", website: "https://www.uniport.edu.ng" },
+                { name: "University of Uyo", location: "Uyo", state: "Akwa Ibom", website: "https://www.uniuyo.edu.ng" },
+                { name: "University of Agriculture, Makurdi (Joseph Sarwuan Tarka University)", location: "Makurdi", state: "Benue", website: "https://www.uam.edu.ng" },
+                { name: "Michael Okpara University of Agriculture, Umudike", location: "Umudike", state: "Abia", website: "https://www.mouau.edu.ng" },
+                { name: "Federal University of Health Sciences, Azare", location: "Azare", state: "Bauchi", website: "https://fuhsa.edu.ng" },
+                { name: "Federal University of Health Sciences, Otukpo", location: "Otukpo", state: "Benue", website: "https://fuhso.edu.ng" }
+            ],
+            
+            // State Universities (48)
+            state: [
+                { name: "Abia State University, Uturu", location: "Uturu", state: "Abia", website: "www.abiastateuniversity.edu.ng" },
+                { name: "Adamawa State University, Mubi", location: "Mubi", state: "Adamawa", website: "www.adsu.edu.ng" },
+                { name: "Adekunle Ajasin University, Akungba", location: "Akungba", state: "Ondo", website: "www.aaua.edu.ng" },
+                { name: "Akwa Ibom State University, Ikot-Akpaden", location: "Ikot-Akpaden", state: "Akwa Ibom", website: "www.aksu.edu.ng" },
+                { name: "Ambrose Alli University, Ekpoma", location: "Ekpoma", state: "Edo", website: "www.aauekpoma.edu.ng" },
+                { name: "Benue State University, Makurdi", location: "Makurdi", state: "Benue", website: "www.bsum.edu.ng" },
+                { name: "Bauchi State University, Gadau", location: "Gadau", state: "Bauchi", website: "www.basug.edu.ng" },
+                { name: "Bayelsa Medical University, Yenagoa", location: "Yenagoa", state: "Bayelsa", website: "www.bmu.edu.ng" },
+                { name: "Borno State University, Maiduguri", location: "Maiduguri", state: "Borno", website: "www.bosu.edu.ng" },
+                { name: "Cross River University of Technology", location: "Calabar", state: "Cross River", website: "www.crutech.edu.ng" },
+                { name: "Delta State University, Abraka", location: "Abraka", state: "Delta", website: "www.delsu.edu.ng" },
+                { name: "Delta State University of Science and Technology, Ozoro", location: "Ozoro", state: "Delta", website: "www.dszotech.edu.ng" },
+                { name: "Ebonyi State University, Abakaliki", location: "Abakaliki", state: "Ebonyi", website: "www.ebsu.edu.ng" },
+                { name: "Ekiti State University, Ado-Ekiti", location: "Ado-Ekiti", state: "Ekiti", website: "www.eksu.edu.ng" },
+                { name: "Enugu State University of Science and Technology", location: "Enugu", state: "Enugu", website: "www.esut.edu.ng" },
+                { name: "Gombe State University", location: "Gombe", state: "Gombe", website: "www.gsu.edu.ng" },
+                { name: "Gombe State University of Science & Technology", location: "Gombe", state: "Gombe", website: "www.gsu.edu.ng" },
+                { name: "Ignatius Ajuru University of Education, Port Harcourt", location: "Port Harcourt", state: "Rivers", website: "www.iaue.edu.ng" },
+                { name: "Imo State University, Owerri", location: "Owerri", state: "Imo", website: "www.imsu.edu.ng" },
+                { name: "Sule Lamido University, Kafin Hausa", location: "Kafin Hausa", state: "Jigawa", website: "www.slu.edu.ng" },
+                { name: "Kaduna State University", location: "Kaduna", state: "Kaduna", website: "www.kasu.edu.ng" },
+                { name: "Kano University of Science and Technology, Wudil", location: "Wudil", state: "Kano", website: "www.kustwudil.edu.ng" },
+                { name: "Kebbi State University of Science and Technology", location: "Kebbi", state: "Kebbi", website: "www.ksusta.edu.ng" },
+                { name: "Kogi State University, Anyigba", location: "Anyigba", state: "Kogi", website: "www.ksu.edu.ng" },
+                { name: "Kingsley Ozumba Mbadiwe University, Ideato", location: "Ideato", state: "Imo", website: "www.komu.edu.ng" },
+                { name: "Kwara State University, Malete", location: "Malete", state: "Kwara", website: "www.kwasu.edu.ng" },
+                { name: "Lagos State University", location: "Lagos", state: "Lagos", website: "www.lasu.edu.ng" },
+                { name: "Lagos State University of Education", location: "Lagos", state: "Lagos", website: "www.lasued.edu.ng" },
+                { name: "Lagos State University of Science & Technology", location: "Lagos", state: "Lagos", website: "www.lasustedh.edu.ng" },
+                { name: "Nasarawa State University, Keffi", location: "Keffi", state: "Nasarawa", website: "www.nsuk.edu.ng" },
+                { name: "Niger Delta University, Wilberforce Island", location: "Wilberforce Island", state: "Bayelsa", website: "www.ndu.edu.ng" },
+                { name: "Northwest University, Kano (Yusuf Maitama Sule University)", location: "Kano", state: "Kano", website: "www.nwu.edu.ng" },
+                { name: "Olabisi Onabanjo University, Ogun", location: "Ogun", state: "Ogun", website: "www.oouagoiwoye.edu.ng" },
+                { name: "Ondo State University of Science and Technology, Oktipupa", location: "Oktipupa", state: "Ondo", website: "www.osustech.edu.ng" },
+                { name: "Osun State University", location: "Osun", state: "Osun", website: "www.uniosun.edu.ng" },
+                { name: "Plateau State University, Bokkos", location: "Bokkos", state: "Plateau", website: "www.plasu.edu.ng" },
+                { name: "River State University", location: "Port Harcourt", state: "Rivers", website: "www.rsu.edu.ng" },
+                { name: "Sokoto State University, Sokoto", location: "Sokoto", state: "Sokoto", website: "www.ssu.edu.ng" },
+                { name: "Sule Lamido University, Kafin Hausa", location: "Kafin Hausa", state: "Jigawa", website: "www.slu.edu.ng" },
+                { name: "Tai Solarin University of Education, Ijebu-Ode", location: "Ijebu-Ode", state: "Ogun", website: "www.tasued.edu.ng" },
+                { name: "Taraba State University, Jalingo", location: "Jalingo", state: "Taraba", website: "www.tsuniversity.edu.ng" },
+                { name: "Umaru Musa Yar'Adua University", location: "Katsina", state: "Katsina", website: "www.umyu.edu.ng" },
+                { name: "University of Africa, Toru-Orua", location: "Toru-Orua", state: "Bayelsa", website: "www.uat.edu.ng" },
+                { name: "Enugu State Medical University", location: "Enugu", state: "Enugu", website: "www.sumas.edu.ng" },
+                { name: "Delta University, Agbor", location: "Agbor", state: "Delta", website: "www.unidel.edu.ng" },
+                { name: "Ekiti State University", location: "Ado-Ekiti", state: "Ekiti", website: "www.eksu.edu.ng" },
+                { name: "Imo State University of Agriculture and Environmental Sciences", location: "Owerri", state: "Imo", website: "www.uaes.edu.ng" },
+                { name: "Edo State University, Uzairue", location: "Uzairue", state: "Edo", website: "www.edouniversity.edu.ng" }
+            ],
+            
+            // Private Universities (99)
+            private: [
+                { name: "Achievers University", location: "Owo", state: "Ondo", website: "www.achievers.edu.ng" },
+                { name: "Adeleke University", location: "Ede", state: "Osun", website: "www.adelekeuniversity.edu.ng" },
+                { name: "Afe Babalola University", location: "Ado-Ekiti", state: "Ekiti", website: "www.abuad.edu.ng" },
+                { name: "African University of Science and Technology", location: "Abuja", state: "FCT", website: "www.aust.edu.ng" },
+                { name: "Ajayi Crowther University", location: "Oyo", state: "Oyo", website: "www.acu.edu.ng" },
+                { name: "Al-Hikmah University", location: "Ilorin", state: "Kwara", website: "www.alhikmah.edu.ng" },
+                { name: "Al-Qalam University", location: "Katsina", state: "Katsina", website: "www.auk.edu.ng" },
+                { name: "American University of Nigeria", location: "Yola", state: "Adamawa", website: "www.aun.edu.ng" },
+                { name: "Anchor University", location: "Lagos", state: "Lagos", website: "www.aul.edu.ng" },
+                { name: "Arthur Jarvis University", location: "Calabar", state: "Cross River", website: "www.arthurjarvisuniversity.edu.ng" },
+                { name: "Atiba University", location: "Oyo", state: "Oyo", website: "www.atibauniversity.edu.ng" },
+                { name: "Augustine University", location: "Ilara", state: "Lagos", website: "www.augustineuniversity.edu.ng" },
+                { name: "Babcock University", location: "Ilishan-Remo", state: "Ogun", website: "www.babcock.edu.ng" },
+                { name: "Baze University", location: "Abuja", state: "FCT", website: "www.bazeuniversity.edu.ng" },
+                { name: "Bells University of Technology", location: "Ota", state: "Ogun", website: "www.bellsuniversity.edu.ng" },
+                { name: "Benson Idahosa University", location: "Benin", state: "Edo", website: "www.biu.edu.ng" },
+                { name: "Bethel University", location: "Aba", state: "Abia", website: "www.bua.edu.ng" },
+                { name: "Bingham University", location: "Karu", state: "Nasarawa", website: "www.binghamuni.edu.ng" },
+                { name: "Bowen University", location: "Iwo", state: "Osun", website: "www.bowen.edu.ng" },
+                { name: "Caleb University", location: "Imota", state: "Lagos", website: "www.calebuniversity.edu.ng" },
+                { name: "Caritas University", location: "Enugu", state: "Enugu", website: "www.caritasuniversity.edu.ng" },
+                { name: "Chrisland University", location: "Abeokuta", state: "Ogun", website: "www.chrislanduniversity.edu.ng" },
+                { name: "Christopher University", location: "Mowe", state: "Ogun", website: "www.christopheruniversity.edu.ng" },
+                { name: "Clifford University", location: "Owerrinta", state: "Abia", website: "www.clifforduni.edu.ng" },
+                { name: "Coal City University", location: "Enugu", state: "Enugu", website: "www.coalcityuniversity.edu.ng" },
+                { name: "Covenant University", location: "Ota", state: "Ogun", website: "www.covenantuniversity.edu.ng" },
+                { name: "Crawford University", location: "Igbesa", state: "Ogun", website: "www.crawforduniversity.edu.ng" },
+                { name: "Crescent University", location: "Abeokuta", state: "Ogun", website: "www.crescentuniversity.edu.ng" },
+                { name: "Dominion University", location: "Ibadan", state: "Oyo", website: "www.dominionuniversity.edu.ng" },
+                { name: "Edwin Clark University", location: "Kiagbodo", state: "Delta", website: "www.edwindarkuniversity.edu.ng" },
+                { name: "Eko University of Medical and Health Sciences", location: "Ijanikin", state: "Lagos", website: "www.ekouniv.edu.ng" },
+                { name: "Elizade University", location: "Ilara-Mokin", state: "Ondo", website: "www.elizadeuniversity.edu.ng" },
+                { name: "Evangel University", location: "Akaeze", state: "Ebonyi", website: "www.evangeluniversity.edu.ng" },
+                { name: "Fountain University", location: "Osogbo", state: "Osun", website: "www.fountainuniversity.edu.ng" },
+                { name: "Godfrey Okoye University", location: "Enugu", state: "Enugu", website: "www.gouni.edu.ng" },
+                { name: "Gregory University", location: "Uturu", state: "Abia", website: "www.gregoryuniversity.edu.ng" },
+                { name: "Hallmark University", location: "Ijebu-itele", state: "Ogun", website: "www.hallmarkuniversity.edu.ng" },
+                { name: "Hezekiah University", location: "Umudi", state: "Imo", website: "www.hezekiahuniversity.edu.ng" },
+                { name: "Igbinedion University", location: "Okada", state: "Edo", website: "www.iuckada.edu.ng" },
+                { name: "Joseph Ayo Babalola University", location: "Ikeji-Arakeji", state: "Osun", website: "www.jabu.edu.ng" },
+                { name: "Kings University", location: "Ode-Omu", state: "Osun", website: "www.kingsuniversity.edu.ng" },
+                { name: "Kola Daisi University", location: "Ibadan", state: "Oyo", website: "www.koladaisiuniversity.edu.ng" },
+                { name: "Lead City University", location: "Ibadan", state: "Oyo", website: "www.lcu.edu.ng" },
+                { name: "Madonna University", location: "Okija", state: "Anambra", website: "www.madonnouniversity.edu.ng" },
+                { name: "Maranathan University", location: "Lagos", state: "Lagos", website: "www.maranathanniversitylagos.edu.ng" },
+                { name: "McPherson University", location: "Seriki Sotayo", state: "Ogun", website: "www.mcu.edu.ng" },
+                { name: "Michael and Cecilia Ibru University", location: "Agbarha-Otor", state: "Delta", website: "www.mciu.edu.ng" },
+                { name: "Mountain Top University", location: "Prayer City", state: "Ogun", website: "www.mtu.edu.ng" },
+                { name: "Nile University of Nigeria", location: "Abuja", state: "FCT", website: "www.nileuniversity.edu.ng" },
+                { name: "Novena University", location: "Ogume", state: "Delta", website: "www.novenauniversity.edu.ng" },
+                { name: "Oduduwa University", location: "Ipetumodu", state: "Osun", website: "www.oduduwauniversity.edu.ng" },
+                { name: "PAMO University of Medical Sciences", location: "Port Harcourt", state: "Rivers", website: "www.pum.edu.ng" },
+                { name: "Pan-Atlantic University", location: "Lagos", state: "Lagos", website: "www.pau.edu.ng" },
+                { name: "Paul University", location: "Awka", state: "Anambra", website: "www.pauluniversity.edu.ng" },
+                { name: "Kingsley Ozumba Mbadiwe University", location: "Ideato", state: "Imo", website: "www.komu.edu.ng" },
+                { name: "Precious Cornerstone University", location: "Ibadan", state: "Oyo", website: "www.pcu.edu.ng" },
+                { name: "Redeemer's University", location: "Ede", state: "Osun", website: "www.run.edu.ng" },
+                { name: "Renaissance University", location: "Enugu", state: "Enugu", website: "www.mu.com.ng" },
+                { name: "Rhema University", location: "Obeama-Asa", state: "Rivers", website: "www.rhemauniversity.edu.ng" },
+                { name: "Ritman University", location: "Ikot Ekpene", state: "Akwa Ibom", website: "www.ritmanuniversity.edu.ng" },
+                { name: "Salem University", location: "Lokoja", state: "Kogi", website: "www.salemuniversity.edu.ng" },
+                { name: "Samuel Adegboyega University", location: "Ogwa", state: "Edo", website: "www.sau.edu.ng" },
+                { name: "Skyline University Nigeria", location: "Kano", state: "Kano", website: "www.sun.edu.ng" },
+                { name: "Southwestern University", location: "Okun Owa", state: "Ogun", website: "www.southwesternuniversity.edu.ng" },
+                { name: "Summit University", location: "Offa", state: "Kwara", website: "www.summituniversity.edu.ng" },
+                { name: "Tansian University", location: "Umunya", state: "Anambra", website: "www.tansianuniversity.edu.ng" },
+                { name: "Trinity University", location: "Yaba", state: "Lagos", website: "www.trinityuniversity.edu.ng" },
+                { name: "University of Mkar", location: "Mkar", state: "Benue", website: "www.universityofmkar.edu.ng" },
+                { name: "Veritas University", location: "Abuja", state: "FCT", website: "www.veritas.edu.ng" },
+                { name: "Wellspring University", location: "Benin City", state: "Edo", website: "www.wellspringuniversity.edu.ng" },
+                { name: "Wesley University", location: "Ondo", state: "Ondo", website: "www.wesleyuni.edu.ng" },
+                { name: "Western Delta University", location: "Oghara", state: "Delta", website: "www.western-delta.edu.ng" },
+                { name: "Westland University", location: "Iwo", state: "Osun", website: "www.westland.edu.ng" },
+                { name: "Dominican University", location: "Ibadan", state: "Oyo", website: "www.dui.edu.ng" },
+                { name: "Crown Hill University", location: "Eiyenkorin", state: "Kwara", website: "www.crownhilluniversity.edu.ng" },
+                { name: "Greenfield University", location: "Kasarami", state: "Kaduna", website: "www.greenfielduniversity.edu.ng" },
+                { name: "Legacy University", location: "Okija", state: "Anambra", website: "www.legacyuniversity.edu.ng" },
+                { name: "Mewar University", location: "Abuja", state: "FCT", website: "www.miu.edu.ng" },
+                { name: "Philomath University", location: "Kuje", state: "FCT", website: "www.philomath.edu.ng" },
+                { name: "Ave Maria University", location: "Piyanko", state: "Nasarawa", website: "www.avemariauniversity.edu.ng" },
+                { name: "Maryam Abacha American University of Nigeria", location: "Kano", state: "Kano", website: "www.maaun.edu.ng" },
+                { name: "Newgate University", location: "Minna", state: "Niger", website: "www.newgateuniversityminna.edu.ng" },
+                { name: "Hensard University", location: "Toru-Orua", state: "Bayelsa", website: "www.hensarduniversity.edu.ng" },
+                { name: "Claretian University of Nigeria", location: "Nekede", state: "Imo", website: "www.claretianuniversity.edu.ng" },
+                { name: "Bingham University", location: "Karu", state: "Nasarawa", website: "www.binghamuni.edu.ng" },
+                { name: "Entrepreneurship University", location: "Abuja", state: "FCT", website: "https://uoe.edu.ng" },
+                { name: "Capital City University", location: "Kano", state: "Kano", website: "https://www.capitalcityunikano.com" },
+                { name: "Al-Ansar University", location: "Maiduguri", state: "Borno", website: "https://www.aum.edu.ng" },
+                { name: "Khalifa Isiyaku Rabiu University", location: "Kano", state: "Kano", website: "https://khairun.edu.ng" },
+                { name: "Kaduna Capital University", location: "Kaduna", state: "Kaduna", website: "www.kcu.edu.ng" },
+                { name: "Lagos State University of Technology", location: "Ikorodu", state: "Lagos", website: "www.lasutech.edu.ng" },
+                { name: "Phoenix University", location: "Agwada", state: "Nasarawa", website: "https://rhoenixuniversity.edu.ng" },
+                { name: "James Hope University", location: "Lagos", state: "Lagos", website: "https://jhu.edu.ng" },
+                { name: "Wigwe University", location: "Isiokpo", state: "Rivers", website: "https://www.wigweuniversity.edu.ng" },
+                { name: "Michael and Cecilia University", location: "Ovia North East", state: "Edo", website: "www.mcuniversity.edu.ng" },
+                { name: "Sports University", location: "Idumuje Ugboko", state: "Delta", website: "https://www.sportsuniversity.edu.ng" },
+                { name: "Prowess University", location: "Abuja", state: "FCT", website: "https://www.pu-edu.us" },
+                { name: "Nigerian British University", location: "Asa", state: "Abia", website: "www.nbu.edu.ng" }
+            ]
+        };
+
+        // DOM Elements
+        const searchInput = document.getElementById('search-university');
+        const filterState = document.getElementById('filter-state');
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const universitiesContainer = document.getElementById('universities-container');
+        const modal = document.getElementById('university-modal');
+        const closeModal = document.querySelector('.close-modal');
+        
+        // Stats elements
+        const totalUniversities = document.getElementById('total-universities');
+        const federalCount = document.getElementById('federal-count');
+        const stateCount = document.getElementById('state-count');
+        const privateCount = document.getElementById('private-count');
+
+        // Initialize stats
+        totalUniversities.textContent = universities.federal.length + universities.state.length + universities.private.length;
+        federalCount.textContent = universities.federal.length;
+        stateCount.textContent = universities.state.length;
+        privateCount.textContent = universities.private.length;
+
+        // Extract all states for filter
+        const allStates = new Set();
+        Object.values(universities).forEach(category => {
+            category.forEach(uni => {
+                if (uni.state && uni.state !== "Federal") {
+                    allStates.add(uni.state);
+                }
+            });
+        });
+        
+        // Sort states alphabetically and add to filter
+        const sortedStates = Array.from(allStates).sort();
+        sortedStates.forEach(state => {
+            const option = document.createElement('option');
+            option.value = state;
+            option.textContent = state;
+            filterState.appendChild(option);
+        });
+
+        // Generate university logo initials
+        function getLogoInitials(name) {
+            return name
+                .split(' ')
+                .map(word => word[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+        }
+
+        // Generate random cut-off marks
+        function getRandomCutoff() {
+            const min = 160 + Math.floor(Math.random() * 40);
+            const max = min + 20 + Math.floor(Math.random() * 30);
+            return `${min}-${max}`;
+        }
+
+        // Display universities
+        function displayUniversities(category = 'all', searchTerm = '', stateFilter = 'all') {
+            universitiesContainer.innerHTML = '';
+            
+            let universitiesToShow = [];
+            
+            if (category === 'all') {
+                universitiesToShow = [
+                    ...universities.federal,
+                    ...universities.state,
+                    ...universities.private
+                ];
+            } else {
+                universitiesToShow = universities[category];
+            }
+            
+            // Apply search filter
+            if (searchTerm) {
+                universitiesToShow = universitiesToShow.filter(uni => 
+                    uni.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    uni.location.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    uni.state.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            // Apply state filter
+            if (stateFilter !== 'all') {
+                universitiesToShow = universitiesToShow.filter(uni => 
+                    uni.state === stateFilter
+                );
+            }
+            
+            if (universitiesToShow.length === 0) {
+                universitiesContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No Universities Found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            universitiesToShow.forEach(uni => {
+                const card = document.createElement('div');
+                card.className = 'university-card';
+                card.setAttribute('data-type', category === 'all' ? 
+                    (universities.federal.includes(uni) ? 'federal' : 
+                     universities.state.includes(uni) ? 'state' : 'private') : category);
+                
+                const logo = getLogoInitials(uni.name);
+                const cutoff = getRandomCutoff();
+                
+                card.innerHTML = `
+                    <div class="university-header">
+                        <div class="university-logo">${logo}</div>
+                        <div class="university-info">
+                            <h3>${uni.name}</h3>
+                            <p>${uni.location}, ${uni.state}</p>
+                        </div>
+                    </div>
+                    <div class="university-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Type:</span>
+                            <span class="detail-value">${card.getAttribute('data-type').charAt(0).toUpperCase() + card.getAttribute('data-type').slice(1)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Cut-off Marks:</span>
+                            <span class="detail-value cut-off">${cutoff}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Post-UTME:</span>
+                            <span class="detail-value">${Math.random() > 0.3 ? 'Yes' : 'No'}</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => showUniversityDetails(uni, card.getAttribute('data-type')));
+                universitiesContainer.appendChild(card);
+            });
+        }
+
+        // Show university details in modal
+        function showUniversityDetails(uni, type) {
+            const logo = getLogoInitials(uni.name);
+            const cutoff = getRandomCutoff();
+            const hasPostUtme = Math.random() > 0.3;
+            
+            document.getElementById('modal-logo').textContent = logo;
+            document.getElementById('modal-name').textContent = uni.name;
+            document.getElementById('modal-location').textContent = `${uni.location}, ${uni.state}`;
+            document.getElementById('modal-type').textContent = `${type.charAt(0).toUpperCase() + type.slice(1)} University`;
+            document.getElementById('modal-requirements').textContent = "5 O'Level credits including English and Mathematics, JAMB score" + (hasPostUtme ? ", Post-UTME screening" : "");
+            document.getElementById('modal-cutoff').textContent = cutoff + " (varies by course)";
+            document.getElementById('modal-postutme').textContent = hasPostUtme ? "Yes, this university conducts Post-UTME screening" : "No, this university does not conduct Post-UTME screening";
+            document.getElementById('modal-website').innerHTML = `<a href="${uni.website.startsWith('http') ? uni.website : 'https://' + uni.website}" target="_blank">${uni.website}</a>`;
+            
+            // Generate description based on university type and name
+            let description = `${uni.name} is a ${type} university located in ${uni.location}, ${uni.state}. `;
+            if (type === 'federal') {
+                description += "As a federal institution, it receives funding from the federal government and offers a wide range of academic programs across various disciplines.";
+            } else if (type === 'state') {
+                description += `Established by the ${uni.state} State Government, this university focuses on providing quality education to students from the state and beyond.`;
+            } else {
+                description += "This private institution is known for its specialized programs and modern facilities, providing alternative educational opportunities for Nigerian students.";
+            }
+            
+            document.getElementById('modal-description').textContent = description;
+            
+            // Generate popular courses
+            const courses = ["Medicine", "Law", "Engineering", "Computer Science", "Business Administration", "Accounting", "Mass Communication", "Biochemistry"];
+            const shuffled = courses.sort(() => 0.5 - Math.random());
+            document.getElementById('modal-courses').textContent = shuffled.slice(0, 5).join(", ");
+            
+            modal.style.display = 'block';
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', function() {
+            const activeCategory = document.querySelector('.category-tab.active').getAttribute('data-category');
+            displayUniversities(activeCategory, this.value, filterState.value);
+        });
+
+        filterState.addEventListener('change', function() {
+            const activeCategory = document.querySelector('.category-tab.active').getAttribute('data-category');
+            displayUniversities(activeCategory, searchInput.value, this.value);
+        });
+
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                displayUniversities(this.getAttribute('data-category'), searchInput.value, filterState.value);
+            });
+        });
+
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Initialize the page
+        displayUniversities();
+        class InfoBanner {
+  constructor() {
+    this.banner = document.querySelector('.info-banner');
+    this.closeBtn = document.querySelector('.close-banner');
+    this.init();
+  }
+
+  init() {
+    // Check if user previously closed the banner
+    const isBannerClosed = localStorage.getItem('infoBannerClosed');
+    
+    if (!isBannerClosed) {
+      this.show();
+    } else {
+      this.hide();
+    }
+
+    // Add event listeners
+    this.closeBtn.addEventListener('click', () => this.close());
+    
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.banner.style.display !== 'none') {
+        this.close();
+      }
+    });
+  }
+
+  show() {
+    this.banner.style.display = 'flex';
+    document.body.classList.add('banner-visible');
+  }
+
+  hide() {
+    this.banner.style.display = 'none';
+    document.body.classList.remove('banner-visible');
+  }
+
+  close() {
+    // Add closing animation
+    this.banner.classList.add('closing');
+    document.body.classList.remove('banner-visible');
+    
+    setTimeout(() => {
+      this.hide();
+      this.banner.classList.remove('closing');
+      // Remember user's choice for the session
+      sessionStorage.setItem('infoBannerClosed', 'true');
+    }, 300);
+  }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  new InfoBanner();
+});
+    </script>
+</body>
+</html>

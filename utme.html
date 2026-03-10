@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" type="image/x-icon" href="logo.jpg">
+    <title>EDUNAV - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a4d8c;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d3a6e);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        nav a.active {
+            color: #ffd166;
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #ffd166;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 77, 140, 0.85), rgba(26, 77, 140, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* University Categories */
+        .categories {
+            padding: 5rem 0;
+            background-color: #f5f7fa;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .category-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-link {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .category-link:hover {
+            color: var(--accent);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary), #0d3a6e);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffd166;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+         
+        
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(26, 77, 140, 0.9), rgba(26, 77, 140, 0.9)), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn-second {
+            background-color: transparent;
+            color: white;
+           ;
+            border: 2px solid #1a4d8c;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #ffd166;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #adb5bd;
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #495057;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+        .info-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 15px rgba(9, 132, 227, 0.3);
+  z-index: 1000;
+  animation: slideDown 0.4s ease-out;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.info-icon {
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.info-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.info-text strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.info-subtext {
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+.close-banner {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 15px;
+  flex-shrink: 0;
+}
+
+.close-banner:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+.close-banner:active {
+  transform: scale(0.9) rotate(90deg);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.info-banner.closing {
+  animation: slideUp 0.3s ease-in forwards;
+}
+
+/* Adjust body content to not hide behind banner */
+body {
+  margin-top: 0;
+  transition: margin-top 0.3s ease;
+}
+
+body.banner-visible {
+  margin-top: 70px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .info-banner {
+    padding: 12px 15px;
+  }
+  
+  .info-content {
+    gap: 12px;
+  }
+  
+  .info-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .info-text strong,
+  .info-subtext {
+    font-size: 13px;
+  }
+  
+  .info-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-banner {
+    padding: 10px 12px;
+  }
+  
+  .info-content {
+    gap: 10px;
+  }
+  
+  .info-text {
+    font-size: 12px;
+  }
+  
+  .close-banner {
+    width: 26px;
+    height: 26px;
+    margin-left: 10px;
+  }
+  
+  body.banner-visible {
+    margin-top: 60px;
+  }
+}
+        
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                   <img src="edunav.jpg" height="90px" width="120px" style="border-radius: 50%;">
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" >Home</a></li>
+                        <li><a href="institutions.html">Institutions</a></li>
+                        <li><a href="utme.html" class="active">UTME Guide</a></li>
+
+                        <li><a href="cbt.html">CBT Practice</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+   
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Guiding Every UTME Candidate Toward Admission Success</h2>
+            <p>A powerful educational platform providing university insights, admission requirements, real CBT simulations and education consultation.</p> <br>
+            <a href="cbt.html" class="cta-button">Go To CBT Practice</a>
+        </div>
+    </section>
+
+      <section class="testimonials">
+        <div class="container">
+            <!-- <div class="category-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div> -->
+            <h2 class="section-title">How to Prepare for 2026 JAMB</h2>
+            <div class="testimonials-grid">
+                
+                <div class="testimonial-card">
+                    <h4>     Prior to questions by thousands of Jamb Aspirants, on how to effectively prepare for the forthcoming Unified Tertiary Matriculation Examination (UTME) annually organised by JAMB, this post clearly elucidates nine (9) points for maximum success when applied<br><br>
+
+<p style="color: #0d3a6e;"> 1. Have a study schedule</p> <br>
+      Create a time table on the four (4) subjects, you will be writing in UTME and follow it up with voracious studying. It should be slated based on your convenient time to ensure rapt attention and focus.
+Study each subject, at least twice every week!<br>
+
+<p style="color: #0d3a6e;"> 2. Utilize the Morning hours</p> <br>
+     As scientifically discovered, the Brain cells are very active at early hours of the morning, it is advisable to study at such hours for easy understanding, this period is likely devoid of noise and distraction.<br>
+
+<p style="color: #0d3a6e;"> 3. Dont Procastinate Your Time os Study</p> <br>
+    Early Preparation is the key to success, it is never too early to prepare, UTME is barely four (4) months from today, start studying with guidance using your time table.
+
+<p style="color: #0d3a6e;"> 4. Avoid Exam Anxiety/Fear:</p> <br>
+    Fear is the greatest enemy of success, don't be afraid of failure, always believe you will score high(300+) in Jamb. Be prepared, your success awaits you!<br>
+
+<p style="color: #0d3a6e;"> 5. Associate with hard working people</p> <br>
+    Keep company with studious and avid readers, the friends you keep plays a major role in preparing for Jamb. Possibly, have a study mate, who will always motivate you to study effectively.
+
+<p style="color: #0d3a6e;">6. Answer past questions repeatedly</p> <br>
+        Jamb past questions are often repeated, but in a different format, get a complete compilation of past questions, for the subjects you are writing and test your knowledge with it.
+
+<p style="color: #0d3a6e;">7. Work on your question answering speed:</p> <br>
+    Jamb's Exam is a regulated one, you have only two(2) hours to answer over 180 questions, it's clear that speed wins the day. Test your speed using the past questions, time yourself using a stop watch and see how best you can answer 180 questions within the slated duration. 
+Practice this until your speed level is accurate.
+
+<p style="color: #0d3a6e;">8. Keep your Cell phones away while studying:</p> <br>
+     To prepare effectively, your phone as well other distractions should be afar off, also minimize your time on social media. Remember, failure in Jamb will deny you admission especially in competitive courses like Medicine, Law etc.
+
+<p style="color: #0d3a6e;">9. Join our <strong>Ongoing JAMB Tutorial</strong>and prepare effectively with us. bit.ly/edunavclass</p> <br>
+
+I believe this points will be of great help, apply them!
+</h4>
+                  
+                </div>
+                <div class="testimonial-card">
+                    <h3 style="color: #ffd166;">JAMB’S EXPECTATIONS FOR ANYONE SITTING FOR 2026 UTME</h3>
+
+<h4> <p style="color: #0d3a6e;">Age & citizenship</p> <br>You must be at least 16 years old by the time you would be admitted and you have to be a Nigerian citizen (or a recognised resident).<br>
+<p style="color: #0d3a6e;">Olevel credit</p> <br> A minimum of five credit passes, including English Language and Mathematics, obtained in no more than two sittings (WAEC, NECO, GCE, NABTEB, etc.).<br>
+
+<p style="color: #0d3a6e;"> National Identification Number (NIN)</p> <br>Your NIN is mandatory; without it you can’t generate a profile code or complete registration.<br>
+
+<p style="color: #0d3a6e;"> Accurate personal data</p> <br> When you create your profile, make sure name, date of birth, gender, state of origin and LGA match the records at NIMC. Any mismatch will cause delays.<br>
+
+<p style="color: #0d3a6e;"> Valid email & phone</p> <br>Provide a unique email address and a mobile number that will receive the registration code and exam updates<br>
+
+<p style="color: #0d3a6e;"> Four institution choices </p> <br>You must select four tertiary institutions (university, polytechnic, college of education, or IEI) in order of preference.<br><br>DreamIt. Believe It. Achieve It.
+
+Every great achievement begins with a dream, grows with belief, and triumphs through action. This theme celebrates the unstoppable spirit of young visionaries who dare to imagine bigger, push beyond limits, and turn their aspirations into reality.
+
+From groundbreaking innovators to compassionate community leaders, these awardees prove that no goal is too bold when passion meets perseverance. Their journeys remind us:
+– Dream It – Vision is the first spark of change.
+– Believe It – Confidence turns obstacles into opportunities.
+– Achieve It – Persistence writes success stories.
+</h4>
+                  
+                </div>
+              
+            </div>
+        </div>
+    </section>
+
+     <div style="background-color: white;" >
+        <div style="margin-left: 50px;">
+       <strong><h2> DOWNLOAD EACH UTME SUBJECT SYLLABUS HERE</h2></strong>  <br>
+        <a href="THE LEKKI HEADMASTER NOVEL JAMB POSSIBLE QUESTIONS .pdf" class="btn btn-second" style="color: #1a4d8c;">LEKKI HEADMASTER</a><br><br><br>
+         <a href="JAMB English Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;"> USE OF ENGLISH SYLLABUS</a><br><br><br>
+          <a href="JAMB Biology Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;"> BIOLOGY SYLLABUS</a><br><br><br>
+           <a href="JAMB Chemistry Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;"> CHEMISTRY SYLLABUS</a><br><br><br>
+            <a href="JAMB Physics Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;">PHYSICS SYLLABUS</a><br><br><br>
+              <a href="JAMB Mathematics Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;">MATHEMATICS SYLLABUS</a><br><br><br>
+               <a href="JAMB Literature Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;">LITERATURE SYLLABUS</a><br><br><br>
+                <a href="JAMB economics Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;">ECONOMICS SYLLABUS</a><br><br><br>
+                 <a href="JAMB Government Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;"> GOVERNMENT SYLLABUS</a><br><br><br>
+                    <a href="JAMB Accounts Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;">ACCOUNT SYLLABUS</a><br><br><br>
+                      <a href="Islamic-Studies.pdf" class="btn btn-second" style="color: #0d3a6e;">IRS SYLLABUS</a><br><br><br>
+                        <a href="Christian-Religious-Studies.pdf" class="btn btn-second" style="color: #0d3a6e;">CRS SYLLABUS</a><br><br><br>
+                          <a href="Commerce.pdf" class="btn btn-second" style="color: #0d3a6e;">COMMERCE SYLLABUS</a><br><br><br>
+
+                             <a href="JAMB Agriculture Syllabus.pdf" class="btn btn-second" style="color: #0d3a6e;"> AGRICULTURE SYLLABUS</a><br><br><br>
+                             
+                               <h2> DOWNLOAD MOTIVATION PDFs BELOW</h2><br>
+                                  <a href="Why Fail to Plan When You Can Plan to Succeed.pdf" class="btn btn-second" style="color: #0d3a6e;">EFFECTIVE PLANNING</a><br><br><br>
+                                  <a href="THE RETENTIVE MEMORY DRUG (Ibnwakeel).pdf" class="btn btn-second" style="color: #0d3a6e;"> RETENTIVE MEMORY DRUG</a><br><br><br>
+
+        </div>
+
+    </div>
+<!-- Info Banner -->
+<!-- <div class="info-banner">
+  <div class="info-content">
+    <span class="info-icon">ℹ</span>
+    <div class="info-text">
+      <strong>We are currently working to update the site especially the university page</strong>
+      <span class="info-subtext">— Please bear with us.</span>
+    </div>
+  </div>
+  <button class="close-banner" aria-label="Close info banner">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+      <path d="M14 1.41L12.59 0L7 5.59L1.41 0L0 1.41L5.59 7L0 12.59L1.41 14L7 8.41L12.59 14L14 12.59L8.41 7L14 1.41Z"/>
+    </svg>
+  </button>
+</div> -->
+    <!-- Features Section -->
+    <!-- <section class="features">
+        <div class="container">
+            <h2 class="section-title">Platform Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Institutions Database</h3>
+                 
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Cut-off Marks</h3>
+               
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Aggregate Calculator</h3>
+               
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Admission Guide</h3>
+                   
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>CBT Practice</h3>
+                
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Online Services</h3>
+                   
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- University Categories -->
+   <!-- <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">180+</div>
+                    <div class="stat-label">Universities</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">70+</div>
+                    <div class="stat-label">Polytechnics</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">College of Education</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Monotechnics</div>
+                </div>
+        </div>
+    </section>    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Institutions Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Universities</h3>
+                   <p>
+Comprehensive higher institutions offering undergraduate and postgraduate degrees across diverse academic disciplines.
+</p> <br>
+                    <a href="institutions.html" class="category-link">Browse Universities →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Polytechnics</h3>
+                   <p>
+Technical institutions focused on practical skills, innovation, and industry-oriented diploma and HND programs.
+</p> <br>
+                    <a href="institutions.html" class="category-link">Browse Polytechnics →</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Colleges</h3>
+<p>
+Colleges prepare students for careers in teaching and educational development through NCE and related programs.
+</p> <br>
+                    <a href="institutions.html" class="category-link">Browse College →</a>
+                </div>
+                 <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>Monotechnics</h3>
+                <p>
+Specialized institutions dedicated to training in a single professional field such as health, agriculture, or technology.
+</p> <br>
+                    <a href="institutions.html" class="category-link">Browse Monotechnics →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+-->
+
+
+    <!-- Testimonials -->
+    <!-- <section class="testimonials">
+        <div class="container">
+            <div class="category-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+            <h2 class="section-title">Our Vision</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <h4>To transform all institutions admission guidance in Nigeria by making accurate information, CBT practice, and mentorship accessible to every aspiring student.</h4>
+                  
+                </div>
+                <div class="testimonial-card">
+                    <h4>To build a future where no Nigerian student misses admission due to lack of proper guidance or preparation.</h4>
+                  
+                </div>
+              
+            </div>
+        </div>
+    </section> -->
+ <!-- Testimonials -->
+    <!-- <section class="testimonials">
+        <div class="container">
+            <div class="category-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+            <h2 class="section-title">Our Mission</h2>
+            <div class="testimonials-grid">
+                
+                <div class="testimonial-card">
+                    <h4>To simplify the admission journey for UTME candidates by offering accurate data, interactive CBT practice, score evaluation tools, and personalized academic guidance.</h4>
+                  
+                </div>
+                <div class="testimonial-card">
+                    <h4>To combine technology and educational consultancy to guide Nigerian students toward informed decisions and successful university admission.</h4>
+                  
+                </div>
+              
+            </div>
+        </div>
+    </section> -->
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+
+           <h2 style="color: gold;">Profile Code, First step to JAMB Registration</h2> <br>
+
+<h4>You have done UTME before and you are doing again this year<br>
+
+You will use the same profile code generated for your last UTME<br>
+
+You don't have it with you again?<br>
+Simply text Resend to 55019, using the Sim card you used earlier and it will be sent back. <br>
+
+Note For those writing 2026 JAMB for the First time, text NIN space ur NIN number to 55019 for yours now<br>
+
+
+1. Get Profile Code<br>
+This is the first step, Text NIN space your NIN number to 55019 and get yours<br>
+E.g NIN 836374887385 to 55019<br>
+
+2. Buy JAMB Registration Epin
+2nd step is to purchase 2026 JAMB Registration Epin, will be out soon.<br>
+
+3.Visit JAMB CBT Centre<br>
+3rd step is to visit a CBT Centre with your Epin and Thumbprint, then print your JAMB Registration slip, that's how easy it is to Register for 2026 JAMB</h4> 
+
+            <h2 style="color: #ffffff;">You Dont Know How To Create Your JAMB Profile?</h2>
+        
+            <div class="cta-buttons">
+                <a href="IMG-20260106-WA0138.jpg" class="btn btn-primary">Click Here</a>
+                <a href="CBT.html" class="btn btn-secondary">CBT Practice</a>
+            </div>
+        </div>
+    </section>
+
+  
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>EduNav is a comprehensive platform providing accurate information about Nigerian institutions to help students make informed decisions.</p> <br>
+                    <h3>Author</h3>
+                    <div class="social-links">
+                    
+                        <a href="https://www.facebook.com/profile.php?id=61588306734153"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/Ibn_wakeel"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.tiktok.com/@ibnwakeel06?_r=1"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/9125164557"><i class="fab fa-whatsapp"></i></a>
+                    
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="institutions.html">Institutions</a>
+                    <a href="utme.html">UTME Guide</a>
+                    <a href="CBT.html">CBT Practice</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> edunav.ng@gmail.com</p> <br>
+                    <p><i class="fas fa-phone"></i> +234 912 516 4557</p> <br>
+                    <p><i class="fas fa-map-marker-alt"></i> FUTAkure, Ondo State Nigeria</p> <br>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 EduNav Admission Guide. All rights reserved. | Created by <a href="ibnwakeel.carrd.co" style="color: #ffd166;">Ibn Wakeel</a></p> <br>
+            </div>
+        </div>
+    </footer>
+    <!-- <script>
+      class InfoBanner {
+  constructor() {
+    this.banner = document.querySelector('.info-banner');
+    this.closeBtn = document.querySelector('.close-banner');
+    this.init();
+  }
+
+  init() {
+    // Check if user previously closed the banner
+    const isBannerClosed = localStorage.getItem('infoBannerClosed');
+    
+    if (!isBannerClosed) {
+      this.show();
+    } else {
+      this.hide();
+    }
+
+    // Add event listeners
+    this.closeBtn.addEventListener('click', () => this.close());
+    
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.banner.style.display !== 'none') {
+        this.close();
+      }
+    });
+  }
+
+  show() {
+    this.banner.style.display = 'flex';
+    document.body.classList.add('banner-visible');
+  }
+
+  hide() {
+    this.banner.style.display = 'none';
+    document.body.classList.remove('banner-visible');
+  }
+
+  close() {
+    // Add closing animation
+    this.banner.classList.add('closing');
+    document.body.classList.remove('banner-visible');
+    
+    setTimeout(() => {
+      this.hide();
+      this.banner.classList.remove('closing');
+      // Remember user's choice for the session
+      sessionStorage.setItem('infoBannerClosed', 'true');
+    }, 300);
+  }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  new InfoBanner();
+});
+    </script> -->
+</body>
+</html>
